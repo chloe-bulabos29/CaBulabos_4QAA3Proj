@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Summary</title>
+</head>
+
+<body>
+
+<h2>Order Summary</h2>
+
+<p id="name"></p>
+<p id="product"></p>
+<p id="quantity"></p>
+<p id="total"></p>
+<p id="pickup"></p>
+<p id="address"></p>
+
+<h3>Thank you!</h3>
+
+<script>
+
+//get cookie value
+function getCookie(name) {
+  let cookies = document.cookie.split("; ");
+
+  for (let i = 0; i < cookies.length; i++) {
+    let parts = cookies[i].split("=");
+    if (parts[0] == name) {
+      return parts[1];
+    }
+  }
+  return "";
+}
+
+//get stored data
+let name = getCookie("customerName");
+let productData = localStorage.getItem("product");
+let quantity = localStorage.getItem("quantity");
+let pickup = localStorage.getItem("pickup");
+let address = localStorage.getItem("address");
+
+//split product and price
+let parts = productData.split("-");
+let productName = parts[0];
+let price = parts[1];
+
+//compute total
+let total = price * quantity;
+
+//display results
+document.getElementById("name").innerHTML = "Name: " + name;
+document.getElementById("product").innerHTML = "Product: Antho-Presko " + productName;
+document.getElementById("quantity").innerHTML = "Quantity: " + quantity;
+document.getElementById("total").innerHTML = "Total: PHP " + total;
+document.getElementById("pickup").innerHTML = "Pickup: " + pickup;
+
+//only show address if delivery
+if (pickup == "Delivery") {
+  document.getElementById("address").innerHTML = "Address: " + address;
+}
+
+</script>
+
+</body>
+</html>
